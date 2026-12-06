@@ -72,7 +72,8 @@ class MobileAppEventHandler extends Object implements CakeEventListener
 			
 			$user = $controller->User->find('first', array(
 				'conditions' => array(
-					'User.mobile_app_hash' => $_GET['passwd']
+					'User.mobile_app_hash' => (!empty($_GET['passwd']) && is_string($_GET['passwd'])) ? $_GET['passwd'] : md5(uniqid(mt_rand(), true)) . '-invalid',
+					'User.' . Configure::read('user.using_to_login') => trim($_GET['username'])
 				) ,
 				'fields' => array(
 					'User.password',
